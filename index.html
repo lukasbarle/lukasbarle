@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three.js GLB Viewer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/17.0.2/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/17.0.2/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@react-three/fiber@7.0.0/dist/react-three-fiber.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@react-three/drei@7.0.0/dist/react-three-drei.umd.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+      // Basic setup for Three.js and GLB model loading
+      const { Canvas } = ReactThreeFiber;
+      const { useLoader } = ReactThreeDrei;
+      const { GLTFLoader } = THREE;
+
+      function Model() {
+          const gltf = useLoader(GLTFLoader, 'path/to/your/model.glb');
+          return <primitive object={gltf.scene} />;
+      }
+
+      function App() {
+          return (
+              <Canvas style={{ height: '100vh' }}>
+                  <ambientLight />
+                  <pointLight position={[10, 10, 10]} />
+                  <Model />
+              </Canvas>
+          );
+      }
+
+      ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
